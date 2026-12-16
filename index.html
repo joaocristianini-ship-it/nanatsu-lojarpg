@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nanatsu — Arsenal, Relíquias & Itens de RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Dragão cobrindo a tela inteira e fixo ao rolar ou trocar de aba -->
+  <div class="page-dragon-bg" id="dragon-bg" aria-hidden="true">
+    <img
+      id="dragon-float-img"
+      src="./img/dragao.png"
+      alt=""
+    />
+  </div>
+
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Navegação principal">
+      <a href="#inicio" class="logo" data-tab-target="inicio">Nanatsu</a>
+
+      <ul class="nav-links" role="tablist" id="nav-tabs-list">
+        <li>
+          <button type="button" class="tab-btn is-active" data-tab="inicio" role="tab" aria-selected="true">
+            Início
+          </button>
+        </li>
+        <li>
+          <button type="button" class="tab-btn" data-tab="produtos" role="tab" aria-selected="false">
+            Produtos (6)
+          </button>
+        </li>
+        <li>
+          <button type="button" class="tab-btn" data-tab="sobre" role="tab" aria-selected="false">
+            Sobre a Nanatsu
+          </button>
+        </li>
+        <li>
+          <button type="button" class="tab-btn" data-tab="contato" role="tab" aria-selected="false">
+            Contato
+          </button>
+        </li>
+        <li id="secret-tab-item" class="secret-tab-item" hidden>
+          <button type="button" class="tab-btn secret-tab-btn" data-tab="secreto" role="tab" aria-selected="false">
+            ??? Cofre Oculto (3)
+          </button>
+        </li>
+      </ul>
+
+      <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false" title="Alternar som ambiente de taverna">
+        Som: Desligado
+      </button>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <!-- ABA 1: INÍCIO -->
+    <section id="tab-inicio" class="tab-panel is-active" role="tabpanel">
+      <div class="hero">
+        <div class="hero-content">
+          <button
+            type="button"
+            class="hero-tag secret-trigger"
+            id="dragon-sigil-btn"
+            title="Selo antigo da Nanatsu..."
+          >
+            Arsenal Arcano • Alquimia • Relíquias
+          </button>
+          <h1>Equipamentos forjados para quem sobrevive à próxima masmorra</h1>
+          <p class="hero-subtitle">
+            Na <strong>Nanatsu</strong>, cada poção, lâmina encantada e relíquia carrega o peso de sete selos de confiança para sua campanha.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" data-tab-target="produtos">Explorar catálogo completo</button>
+            <button type="button" class="btn-secondary" data-tab-target="sobre">Conhecer a Nanatsu</button>
+          </div>
+          <p class="secret-hint" id="secret-status">
+            Há runas antigas gravadas sob o selo superior... ou talvez bastem quatro passos certos no teclado.
+          </p>
+        </div>
+      </div>
+
+      <div class="highlights-section">
+        <div class="section-header">
+          <h2>Por que aventureiros confiam na Nanatsu?</h2>
+          <p>Padrão de forja, atmosfera de taverna e garantia para mesas de qualquer nível</p>
+        </div>
+
+        <div class="highlights-grid">
+          <article class="info-card">
+            <h3>Forja Sem Maldições</h3>
+            <p>
+              Todo item passa por triagem de runas instáveis antes de ir para a prateleira. Nada de espadas que sussurram traição no meio da noite.
+            </p>
+          </article>
+          <article class="info-card">
+            <h3>Troca em Qualquer Posto</h3>
+            <p>
+              Com o selo da Nanatsu na nota de couro, você pode trocar ou reabastecer poções em qualquer filial do Distrito das Guildas.
+            </p>
+          </article>
+          <article class="info-card">
+            <h3>Sob Medida para o Grupo</h3>
+            <p>
+              Do ladino furtivo ao paladino linha de frente, cada equipamento tem raridade, efeito e custo pensados para sua mesa.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: PRODUTOS -->
+    <section id="tab-produtos" class="tab-panel" role="tabpanel" hidden>
+      <div class="section-header">
+        <h2>Vitrine de Produtos — Nanatsu</h2>
+        <p>6 itens disponíveis no cofre — poções, armas, acessórios e relíquias</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <img
+            src="./img/poção.jpg"
+            alt="Frasco brilhante representando uma Poção de Cura Maior"
+            class="card-img"
+          />
+          <div class="card-body">
+            <span class="badge">Alquimia • Comum/Incomum</span>
+            <h3>Poção de Cura Maior</h3>
+            <p class="card-desc">
+              Restaura 4d4 + 4 pontos de vida em segundos, estanca sangramentos leves e remove fadiga de viagem.
+            </p>
+            <div class="card-footer">
+              <span class="price">45 PO</span>
+              <button type="button" class="btn-card" data-tab-target="contato">Reservar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="./img/adaga.jpg"
+            alt="Lâmina metálica escura representando a Lâmina Sussurro da Sombra"
+            class="card-img"
+          />
+          <div class="card-body">
+            <span class="badge">Arma • Rara</span>
+            <h3>Lâmina Sussurro da Sombra</h3>
+            <p class="card-desc">
+              Aço escurecido ultraleve que abafa passos e causa +1d6 de dano sombrio quando o alvo não percebe sua presença.
+            </p>
+            <div class="card-footer">
+              <span class="price">220 PO</span>
+              <button type="button" class="btn-card" data-tab-target="contato">Reservar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="./img/anel.jpg"
+            alt="Anel metálico ornamentado representando o Anel do Passo Etéreo"
+            class="card-img"
+          />
+          <div class="card-body">
+            <span class="badge">Acessório • Muito Raro</span>
+            <h3>Anel do Passo Etéreo</h3>
+            <p class="card-desc">
+              Permite atravessar grades estreitas, portas trancadas simples ou fendas curtas 1 vez por descanso longo.
+            </p>
+            <div class="card-footer">
+              <span class="price">310 PO</span>
+              <button type="button" class="btn-card" data-tab-target="contato">Reservar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="./img/grimorio.jpg"
+            alt="Grimório antigo representando o Tomo das Chamas Contidas"
+            class="card-img"
+          />
+          <div class="card-body">
+            <span class="badge">Arcano • Raro</span>
+            <h3>Tomo das Chamas Contidas</h3>
+            <p class="card-desc">
+              Grimório encadernado em couro de salamandra com 3 cargas diárias para conjurar labaredas direcionadas sem gastar espaço de magia.
+            </p>
+            <div class="card-footer">
+              <span class="price">275 PO</span>
+              <button type="button" class="btn-card" data-tab-target="contato">Reservar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="./img/botas.png"
+            alt="Botas resistentes representando as Botas da Marcha Silenciosa"
+            class="card-img"
+          />
+          <div class="card-body">
+            <span class="badge">Vestuário • Incomum</span>
+            <h3>Botas da Marcha Silenciosa</h3>
+            <p class="card-desc">
+              Solado de borracha de cogumelo-pântano que amortece quedas de até 6 metros e facilita caminhar sobre cascalho ou neve.
+            </p>
+            <div class="card-footer">
+              <span class="price">130 PO</span>
+              <button type="button" class="btn-card" data-tab-target="contato">Reservar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="./img/elixir.png"
+            alt="Cálice aquecido representando o Elixir do Foco Eterno"
+            class="card-img"
+          />
+          <div class="card-body">
+            <span class="badge">Alquimia • Comum</span>
+            <h3>Elixir do Foco Eterno</h3>
+            <p class="card-desc">
+              Infusão amarga de grãos abissais que afasta o sono por 8 horas e concede vantagem em testes de Percepção e Investigação.
+            </p>
+            <div class="card-footer">
+              <span class="price">60 PO</span>
+              <button type="button" class="btn-card" data-tab-target="contato">Reservar</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABA 3: SOBRE A LOJA -->
+    <section id="tab-sobre" class="tab-panel" role="tabpanel" hidden>
+      <div class="section-header">
+        <h2>Sobre a Nanatsu</h2>
+        <p>Três séculos abastecendo grupos de exploração, caçadores de ruínas e mestres de campanha</p>
+      </div>
+
+      <div class="about-layout">
+        <article class="about-story">
+          <h3>Nossa História</h3>
+          <p>
+            A <strong>Nanatsu</strong> nasceu quando sete antigos companheiros de expedição decidiram transformar o porão de uma taverna de encruzilhada em um arsenal confiável para quem encara masmorras sem margem para erro.
+          </p>
+          <p>
+            Cada membro do grupo deixou uma regra de ouro: lâminas equilibradas, frascos rotulados com clareza, proteção contra magia instável e um cofre subterrâneo onde só entra o que passou no teste real de campo.
+          </p>
+        </article>
+
+        <div class="about-stats">
+          <div class="stat-box">
+            <strong>+4.800</strong>
+            <span>Aventuras equipadas</span>
+          </div>
+          <div class="stat-box">
+            <strong>7 Selos</strong>
+            <span>Inspeção arcana e física</span>
+          </div>
+          <div class="stat-box">
+            <strong>24h</strong>
+            <span>Balcão aberto antes do amanhecer</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="info-card">
+          <h3>Alquimia Controlada</h3>
+          <p>Cada frasco traz lote, data de fermentação e efeito exato — sem surpresas tóxicas no meio de um chefe de fase.</p>
+        </article>
+        <article class="info-card">
+          <h3>Forja Rúnica Ética</h3>
+          <p>Trabalhamos apenas com inscrições estáveis, ligas metálicas puras e materiais recuperados com autorização da guilda.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABA 4: CONTATO -->
+    <section id="tab-contato" class="tab-panel" role="tabpanel" hidden>
+      <div class="section-header">
+        <h2>Contato & Encomendas</h2>
+        <p>Reserve itens do catálogo da Nanatsu ou envie uma mensagem para encomendas especiais</p>
+      </div>
+
+      <div class="contact-layout">
+        <div class="contact-info-box">
+          <h3>Canais da Nanatsu</h3>
+          <ul class="contact-list">
+            <li><strong>Endereço:</strong> Travessa do Dragão Adormecido, 42 — Distrito das Guildas</li>
+            <li><strong>E-mail:</strong> guilda@nanatsu.ficticio</li>
+            <li><strong>Comunicador Arcano:</strong> +55 (11) 99999-0000 (fictício)</li>
+            <li><strong>Horário:</strong> Todos os dias, das 14h às 03h (horário de taverna)</li>
+          </ul>
+          <p class="contact-note">
+            Dica: ao encomendar um item especial, informe o nível do grupo, o tipo de campanha e o prazo da próxima sessão.
+          </p>
+        </div>
+
+        <form class="contact-form" id="reserva-form">
+          <h3>Enviar Pedido / Reserva</h3>
+          <label for="nome">Nome do Aventureiro ou Mestre</label>
+          <input type="text" id="nome" name="nome" placeholder="Ex.: Lyra Vento-Lâmina" required />
+
+          <label for="email">E-mail para Retorno</label>
+          <input type="email" id="email" name="email" placeholder="aventureiro@exemplo.com" required />
+
+          <label for="item">Item de Interesse</label>
+          <select id="item" name="item">
+            <option value="Poção de Cura Maior">Poção de Cura Maior (45 PO)</option>
+            <option value="Lâmina Sussurro da Sombra">Lâmina Sussurro da Sombra (220 PO)</option>
+            <option value="Anel do Passo Etéreo">Anel do Passo Etéreo (310 PO)</option>
+            <option value="Tomo das Chamas Contidas">Tomo das Chamas Contidas (275 PO)</option>
+            <option value="Botas da Marcha Silenciosa">Botas da Marcha Silenciosa (130 PO)</option>
+            <option value="Elixir do Foco Eterno">Elixir do Foco Eterno (60 PO)</option>
+            <option value="Olho de Dragão Desperto [Secreto]">Olho de Dragão Desperto [Secreto]</option>
+            <option value="Diapasão do Silêncio Oco [Secreto]">Diapasão do Silêncio Oco [Secreto]</option>
+            <option value="Ampulheta do Meio-Turno [Secreto]">Ampulheta do Meio-Turno [Secreto]</option>
+            <option value="Encomenda Personalizada">Encomenda Personalizada</option>
+          </select>
+
+          <label for="mensagem">Detalhes da Encomenda</label>
+          <textarea id="mensagem" name="mensagem" rows="4" placeholder="Conte qual item precisa, quantidade ou dúvida sobre a campanha..."></textarea>
+
+          <button type="submit" class="btn-primary">Registrar solicitação</button>
+          <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ABA 5 (ESCONDIDA): ITENS SECRETOS -->
+    <section id="tab-secreto" class="tab-panel secret-panel" role="tabpanel" hidden>
+      <div class="section-header">
+        <span class="badge secret-badge">Acesso Desbloqueado • Cofre Subterrâneo da Nanatsu</span>
+        <h2>Relíquias Secretas do Cofre</h2>
+        <p>Peças guardadas além do sétimo selo — reservadas a jogadores atentos e mestres audaciosos</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card secret-card">
+          <img
+            src="./img/olho.webp"
+            alt="Olho de dragão brilhante em tons dourado e violeta representando o Olho de Dragão Desperto"
+            class="card-img"
+          />
+          <div class="card-body">
+            <span class="badge secret-badge">Artefato • Lendário</span>
+            <h3>Olho de Dragão Desperto</h3>
+            <p class="card-desc">
+              Globo vítreo de dragão ancestral com fenda pupilar flamejante e veios dourados; perfura a escuridão mágica, lê intenções hostis à distância e libera um pulso de calor dracônico uma vez por aventura para virar o rumo do combate.
+            </p>
+            <div class="card-footer">
+              <span class="price">850 PO</span>
+              <button type="button" class="btn-card" data-tab-target="contato">Reivindicar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card secret-card">
+          <img
+            src="./img/cetro.webp"
+            alt="Artefato antigo escuro com brilho dourado e violeta representando o Diapasão do Silêncio Oco"
+            class="card-img"
+          />
+          <div class="card-body">
+            <span class="badge secret-badge">Relíquia • Artefato Menor</span>
+            <h3>Diapasão do Silêncio Oco</h3>
+            <p class="card-desc">
+              Diapasão antigo de liga sombria e ouro envelhecido que absorve ecos próximos e projeta uma distorção acústica e arcana, fazendo o alvo perder a noção da origem do ataque na rodada seguinte.
+            </p>
+            <div class="card-footer">
+              <span class="price">690 PO</span>
+              <button type="button" class="btn-card" data-tab-target="contato">Reivindicar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card secret-card">
+          <img
+            src="./img/ampulheta.webp"
+            alt="Ampulheta antiga com areia violeta brilhante representando a Ampulheta do Meio-Turno"
+            class="card-img"
+          />
+          <div class="card-body">
+            <span class="badge secret-badge">Cronomancia • Muito Raro</span>
+            <h3>Ampulheta do Meio-Turno</h3>
+            <p class="card-desc">
+              Dobra o fluxo do tempo em um instante: virar a areia violeta uma vez por sessão permite controlar a ordem da reação antes de um golpe ou repetir uma jogada crítica.
+            </p>
+            <div class="card-footer">
+              <span class="price">740 PO</span>
+              <button type="button" class="btn-card" data-tab-target="contato">Reivindicar</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p><strong>Nanatsu</strong> — Travessa do Dragão Adormecido, 42 • guilda@nanatsu.ficticio</p>
+      <p>Desenvolvido por <strong>João Cristianini</strong> • Projeto Nanatsu (HTML5 + CSS3 + Abas)</p>
+    </div>
+  </footer>
+
+  <script>
+    const reservaForm = document.getElementById("reserva-form");
+    const formFeedback = document.getElementById("form-feedback");
+
+    // Elementos do cofre secreto
+    const secretTabItem = document.getElementById("secret-tab-item");
+    const dragonSigilBtn = document.getElementById("dragon-sigil-btn");
+    const secretStatus = document.getElementById("secret-status");
+    let sigilClicks = 0;
+    let secretUnlocked = false;
+
+    // Sequência secreta no teclado: Cima, Cima, Baixo, Baixo
+    const secretSequence = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown"];
+    let keyProgress = 0;
+
+    // Som ambiente opcional (Web Audio API - sem arquivo externo)
+    const soundToggle = document.getElementById("sound-toggle");
+    let audioCtx = null;
+    let isSoundOn = false;
+    let droneOsc = null;
+    let droneGain = null;
+
+    function playChime(freq = 523.25) {
+      try {
+        const ctx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        audioCtx = ctx;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.46);
+      } catch (_) {}
+    }
+
+    function toggleAmbientSound() {
+      if (!isSoundOn) {
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          droneOsc = audioCtx.createOscillator();
+          droneGain = audioCtx.createGain();
+          droneOsc.type = "sine";
+          droneOsc.frequency.setValueAtTime(78, ctx.currentTime);
+          droneGain.gain.setValueAtTime(0.025, ctx.currentTime);
+          droneOsc.connect(droneGain);
+          droneGain.connect(audioCtx.destination);
+          droneOsc.start();
+          isSoundOn = true;
+          soundToggle.textContent = "Som: Ligado";
+          soundToggle.setAttribute("aria-pressed", "true");
+        } catch (_) {}
+      } else {
+        try {
+          if (droneOsc) droneOsc.stop();
+          droneOsc = null;
+          droneGain = null;
+        } catch (_) {}
+        isSoundOn = false;
+        soundToggle.textContent = "Som: Desligado";
+        soundToggle.setAttribute("aria-pressed", "false");
+      }
+    }
+
+    function unlockSecretTab(openImmediately = true) {
+      if (!secretUnlocked) {
+        secretUnlocked = true;
+        secretTabItem.hidden = false;
+        secretStatus.textContent = "Cofre Secreto da Nanatsu desbloqueado! A aba '??? Cofre Oculto (3)' surgiu no topo.";
+        playChime(659.25);
+      }
+      if (openImmediately) {
+        openTab("secreto");
+      }
+    }
+
+    function openTab(targetId) {
+      if (targetId === "secreto" && !secretUnlocked) return;
+
+      const currentTabPanels = document.querySelectorAll(".tab-panel");
+      const currentTabButtons = document.querySelectorAll(".tab-btn");
+
+      currentTabPanels.forEach((panel) => {
+        const isTarget = panel.id === `tab-${targetId}`;
+        panel.classList.toggle("is-active", isTarget);
+        panel.hidden = !isTarget;
+      });
+
+      currentTabButtons.forEach((btn) => {
+        const isActive = btn.dataset.tab === targetId;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (btn && btn.dataset.tab) {
+        openTab(btn.dataset.tab);
+        return;
+      }
+
+      const trigger = e.target.closest("[data-tab-target]");
+      if (trigger && trigger.dataset.tabTarget) {
+        e.preventDefault();
+        openTab(trigger.dataset.tabTarget);
+      }
+    });
+
+    if (dragonSigilBtn) {
+      dragonSigilBtn.addEventListener("click", () => {
+        sigilClicks += 1;
+        const remaining = 5 - sigilClicks;
+        if (sigilClicks < 5) {
+          secretStatus.textContent = `O selo do dragão pulsa... restam ${remaining} toque(s) para abrir o cofre.`;
+          playChime(392 + sigilClicks * 45);
+        } else {
+          unlockSecretTab(true);
+        }
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const expected = secretSequence[keyProgress];
+      if (e.key === expected) {
+        keyProgress += 1;
+        if (keyProgress === secretSequence.length) {
+          keyProgress = 0;
+          unlockSecretTab(true);
+        }
+      } else {
+        keyProgress = e.key === secretSequence[0] ? 1 : 0;
+      }
+    });
+
+    if (soundToggle) {
+      soundToggle.addEventListener("click", toggleAmbientSound);
+    }
+
+    if (reservaForm) {
+      reservaForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nome = document.getElementById("nome").value.trim() || "Aventureiro";
+        const item = document.getElementById("item").value;
+        formFeedback.textContent = `Pedido registrado na Nanatsu para ${nome}: "${item}" (simulação local da página).`;
+        reservaForm.reset();
+      });
+    }
+  </script>
+</body>
+</html>
